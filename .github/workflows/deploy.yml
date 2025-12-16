@@ -1,0 +1,50 @@
+name: Deploy VitePress site to GitHub Pages
+
+# 触发部署的条件：推送到 main 分支时
+on:
+  push:
+    branches:
+      - main
+
+# 限制并发，确保只有一个部署在运行
+concurrency:
+  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    # 授予 GitHub Actions 写入权限
+    permissions:
+      contents: write 
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 完整历史记录对于某些SSG是必需的
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18 # 使用Node.js 18版本
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build VitePress site
+        run: npm run docs:build
+
+      # 使用 actions/upload-pages-artifact 上传构建结果
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist # VitePress 的默认输出目录
+
+      # 使用 actions/deploy-pages 部署到 GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
