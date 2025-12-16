@@ -1,0 +1,26 @@
+/* docs/.vitepress/theme/custom.css */
+
+/* 品牌颜色定制 */
+:root {
+  /* 将主色调改为沉稳的蓝色 */
+  --vp-c-brand: #1a4d80; 
+  --vp-c-brand-light: #3b82f6; 
+  --vp-c-brand-dark: #14375b;
+}
+
+/* 自定义首页样式 */
+.VPHome {
+  /* 给首页设置一个微灰的背景，提升质感 */
+  background-color: #f7f9fb;
+}
+
+/* 自定义标题样式 */
+h1 {
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/* 优化侧边栏字体大小 */
+.VPNavScreen.nav-links a {
+    font-size: 1.1em;
+}
