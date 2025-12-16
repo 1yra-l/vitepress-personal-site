@@ -2,6 +2,7 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
+  base: '/vitepress-personal-site/',
   // 基础信息
   title: '我的个人网站',
   description: '使用VitePress搭建的个人网站',
