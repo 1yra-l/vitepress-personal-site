@@ -33,10 +33,10 @@ jobs:
           node-version: 18 # 使用Node.js 18版本
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build VitePress site
-        run: npm run docs:build
+        run: npx vitepress build docs
 
       # 使用 actions/upload-pages-artifact 上传构建结果
       - name: Upload artifact
